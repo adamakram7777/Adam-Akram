@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+    *{
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth; 
+    }
+
+    body {
+        background-color: #0a0a0a;
+        color: #e0e0e0;
+    }
+
+    header {
+        background-color: #0a0a0a;
+        width: 100%;
+        position: fixed;
+        z-index: 999;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 200px;
+        border-bottom: 1px solid rgba(34, 197, 94, 0.2);
+        top: 0;
+    }
+
+    .logo{
+        text-decoration: none;
+        color: #22c55e;
+        text-transform: uppercase;
+        font-weight: 700;
+        font-size: 1.8em;
+    }
+
+    .nav-container {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .navigation a{
+        color: #22c55e;
+        text-decoration: none;
+        font-size: 1.1em;
+        font-weight: 500;
+    }
+
+    .navigation a:hover{
+        color: #16a34a;
+    }
+
+    .language-toggle {
+        background-color: #22c55e;
+        color: #000;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.9em;
+        transition: all 0.3s ease;
+    }
+
+    .language-toggle:hover {
+        background-color: #16a34a;
+        transform: scale(1.05);
+    }
+
+    section {
+        padding: 100px 200px;
+    }
+
+    .main {
+        width: 100%;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        background-color: #0a0a0a;
+        margin-top: 0;
+        padding: 80px 100px;
+        position: relative;
+        overflow: hidden;
+        gap: 50px;
+    }
+
+    .main-left {
+        width: 50%;
+        position: relative;
+        z-index: 2;
+    }
+
+    .main::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3));
+        z-index: 1;
+    }
+
+    .main-image {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 50%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+    }
+
+    .main-right {
+        width: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        z-index: 2;
+    }
+
+    .main-left h2,
+    .main-left h3,
+    .typing-text {
+        white-space: normal;       /* يخلي النص يلتف تلقائياً */
+        word-wrap: break-word;     /* يكسر الكلمات الطويلة لو محتاجة */
+        overflow-wrap: break-word; /* دعم أفضل للـ wrap */
+        line-height: 1.4;          /* مسافة مناسبة بين السطور */
+        max-width: 100%;            /* يمنع النص من تجاوز المساحة المخصصة */
+    }
+
+    .code-image {
+        width: 100%;
+        height: 500px;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(34, 197, 94, 0.2);
+        border: 2px solid rgba(34, 197, 94, 0.3);
+    }
+
+    .code-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* RTL Styles */
+    .main.rtl {
+    flex-direction: row-reverse;
+}
+
+.main.rtl .main-left {
+    order: 2;
+}
+
+.main.rtl .main-right {
+    order: 1;
+    display: flex;
+}
+
+.main.rtl .main-image {
+    left: auto;
+    right: 0;
+}
+
+    .main.rtl .social-icons a {
+        padding-right: 0;
+        padding-left: 30px;
+    }
+
+    .main h2 {
+        color: #fff;
+        font-size: 1.4em;
+        font-weight: 500;
+    }
+
+    .typing-text {
+        display: inline-block;
+        margin-top: 10px;
+        color: #22c55e;
+        font-size: 3em;
+        font-weight: 600;
+        min-height: 1.2em;
+        border-right: 3px solid #22c55e;
+        overflow: hidden;
+        word-wrap: break-word;
+    }
+
+    .main h3 {
+        color: #fff;
+        font-size: 2em;
+        font-weight: 700;
+        letter-spacing: 1px;
+        margin-top: 10px;
+        margin-bottom: 30px;
+    }
+
+    .main-btn {
+        color: #000;
+        background-color: #22c55e;
+        text-decoration: none;
+        font-size: 1.1em;
+        font-weight: 600;
+        display: inline-block;
+        padding: 0.9375em 2.1875em;
+        letter-spacing: 1px;
+        border-radius: 15px;
+        margin-bottom: 40px;
+        transition: 0.7s ease;
+        border: none;
+        cursor: pointer;
+    }
+
+    .main-btn:hover {
+        background-color: #16a34a;
+        transform: scale(1.1);
+    }
+
+    .social-icons a {
+        color: #22c55e;
+        font-size: 1.7em;
+        padding-right: 30px;
+        text-decoration: none;
+    }
+
+    .social-icons a:hover {
+        color: #16a34a;
+    }
+
+    .title {
+        display: flex;
+        justify-content: center;
+        color: #22c55e;
+        font-size: 2.2em;
+        font-weight: 800;
+        margin-bottom: 30px;
+    }
+
+    .content {
+        display: flex;
+        justify-content: center;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .cards {
+        background-color: #0a0a0a;
+    }
+
+    .card {
+        background-color: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(34, 197, 94, 0.2);
+        width: 21.25em;
+        box-shadow: 0 5px 25px rgba(34, 197, 94, 0.1);
+        border-radius: 10px;
+        padding: 25px;
+        margin: 15px;
+        transition: 0.7s ease;
+    }
+
+    .card:hover {
+        transform: scale(1.1);
+        border-color: #22c55e;
+        box-shadow: 0 5px 25px rgba(34, 197, 94, 0.3);
+    }
+
+    .card .icon {
+        color: #22c55e;
+        font-size: 8em;
+        text-align: center;
+    }
+
+    .info {
+        text-align: center;
+    }
+
+    .info h3{
+        color: #22c55e;
+        font-size: 1.2em;
+        font-weight: 700;
+        margin: 10px;
+        flex-wrap: wrap;
+    }
+
+    .info p {
+        color: #b0b0b0;
+        font-size: 1em;
+    }
+
+    .projects {
+        background-color: #0a0a0a;
+    }
+
+    .projects .title {
+        color: #22c55e;
+    }
+
+    .projects .content{
+        margin-top: 30px;
+    }
+
+    .project-card {
+        background-color: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(34, 197, 94, 0.2);
+        min-height: 14em;
+        width: 23em;
+        overflow: hidden;
+        border-radius: 10px;
+        margin: 20px;
+        transition: 0.7s ease;
+    }
+
+    .project-card:hover {
+        transform: scale(1.1);
+        border-color: #22c55e;
+    }
+
+    .project-card:hover .project-image {
+        opacity: 0.9;
+    }
+
+    .project-image {
+        width: 100%;
+        height: 250px;
+        overflow: hidden;
+        background: #000;
+    }
+
+    .project-image img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .project-info {
+        padding: 1em;
+    }
+
+    .project-category {
+        font-size: 0.8em;
+        color: #22c55e;
+        font-weight: 600;
+    }
+
+    .project-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-transform: uppercase;
+        font-weight: 800;
+        margin-top: 10px;
+        color: #e0e0e0;
+    }
+
+    .more-details {
+        text-decoration: none;
+        color: #22c55e;
+        font-size: 0.9em;
+        font-weight: 700;
+    }
+
+    .more-details:hover {
+        color: #16a34a;
+    }
+
+    .contact {
+        background-color: #0a0a0a;
+    }
+
+    .contact .title {
+        color: #22c55e;
+    }
+
+    .contact .icon{
+        font-size: 4.5em;
+        color: #22c55e;
+    }
+
+    .contact .info h3 {
+        color: #22c55e;
+    }
+
+    .contact .info p {
+        font-size: 1em;
+        color: #b0b0b0;
+        word-break: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .contact .info p a {
+        color: #22c55e;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .contact .info p a:hover {
+        color: #16a34a;
+    }
+
+    .footer {
+        background-color: #000016;
+        color: #e0e0e0;
+        padding: 2em 200px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid rgba(34, 197, 94, 0.2);
+    }
+
+    .footer-title {
+        font-size: 1.3em;
+        font-weight: 600;
+    }
+
+    .footer-title span {
+        color: #22c55e;
+    }
+
+    .footer .social-icons a{
+        font-size: 1.3em;
+        padding: 0 12px 0 0;
+        color: #22c55e;
+        text-decoration: none;
+    }
+
+    .footer .social-icons a:hover {
+        color: #16a34a;
+    }
+
+    .voice-assistant {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #22c55e, #16a34a);
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        box-shadow: 0 5px 15px rgba(34, 197, 94, 0.3);
+        z-index: 999;
+        animation: pulse 2s infinite;
+        transition: all 0.3s ease;
+        border: none;
+    }
+    
+    .voice-assistant:hover {
+        transform: scale(1.1);
+        box-shadow: 0 8px 20px rgba(34, 197, 94, 0.5);
+    }
+    
+    .voice-assistant i {
+        color: #000;
+        font-size: 24px;
+    }
+    
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); }
+    }
+    
+    .contact-popup {
+        position: fixed;
+        bottom: 100px;
+        right: 30px;
+        width: 220px;
+        background: rgba(10, 10, 10, 0.95);
+        border: 1px solid rgba(34, 197, 94, 0.2);
+        border-radius: 10px;
+        box-shadow: 0 5px 20px rgba(34, 197, 94, 0.2);
+        z-index: 1000;
+        display: none;
+        padding: 15px;
+    }
+    
+    .contact-popup h3 {
+        margin: 0 0 15px 0;
+        color: #22c55e;
+        font-size: 18px;
+        text-align: center;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(34, 197, 94, 0.2);
+    }
+    
+    .contact-links {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .contact-item {
+        display: flex;
+        align-items: center;
+        padding: 8px 12px;
+        border-radius: 5px;
+        color: #e0e0e0;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+    
+    .contact-item:hover {
+        background: rgba(34, 197, 94, 0.1);
+        transform: translateX(-5px);
+    }
+    
+    .contact-item i {
+        width: 20px;
+        text-align: center;
+        margin-right: 10px;
+        font-size: 16px;
+        color: #22c55e;
+    }
+    
+    .contact-item span {
+        font-size: 14px;
+        color: #e0e0e0;
+    }
+
+    @media (max-width:1023px){
+        header{
+            padding: 12px 20px;
+        }
+
+        section {
+            padding: 80px 20px;
+        }
+
+        .footer {
+            padding: 2em 20px;
+        }
+
+        .navigation a{
+            padding-left: 0;
+        }
+
+        .title{
+            font-size: 1.8em;
+        }
+
+        .content{
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .main {
+            flex-direction: column;
+            padding: 80px 20px;
+            gap: 30px;
+        }
+
+        .main-left,
+        .main-right {
+            width: 100%;
+        }
+
+        .main::before {
+            display: none;
+        }
+
+        .main-image {
+            display: none;
+        }
+
+        .code-image {
+            height: 300px;
+        }
+    }
+
+    @media (max-width:641px){
+        body{
+            font-size: 12px;
+        }
+
+        header {
+            padding: 10px;
+        }
+
+        .typing-text {
+            font-size: 1.5em;
+        }
+
+        .main h3 {
+            font-size: 1.2em;
+        }
+
+        .nav-container {
+            gap: 15px;
+        }
+    }
+
+    </style>
+    <title>Adam Akram</title>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">Adam</a>
+        <div class="nav-container">
+            <nav class="navigation">
+                <a href="#services" data-en="Services" data-ar="الخدمات">Services</a>
+                <a href="#projects" data-en="Projects" data-ar="المشاريع">Projects</a>
+                <a href="#contact" data-en="Contact" data-ar="التواصل">Contact</a>
+            </nav>
+            <button class="language-toggle" id="langToggle">العربية</button>
+        </div>
+    </header>
+
+    <section class="main">
+        <img src="https://i.postimg.cc/28SgHdwT/IMG-20250307-WA0038.jpg" alt="Adam Akram" class="main-image">
+        <div class="main-left">
+            <h2 data-en="Hello, I'm Adam" data-ar="مرحباً، أنا آدم">Hello, I'm Adam</h2>
+            <span class="typing-text" id="typingText"></span>
+            <h3 data-en="I build website creative" data-ar="أنا أبني مواقع ويب إبداعية">I build website creative</h3>
+            <a href="#projects" class="main-btn" data-en="View my work" data-ar="عرض أعمالي">View my work</a>
+            <div class="social-icons">
+                <a href="https://www.linkedin.com/in/adam-akram-238a65354/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/adamakram7777" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://wa.me/201501045046" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+        <div class="main-right">
+            <div class="code-image">
+                <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&h=600&fit=crop&q=80" alt="Laptop Code">
+            </div>
+        </div>
+    </section>
+
+    <section class="cards" id="services">
+        <h2 class="title" data-en="Services" data-ar="الخدمات">Services</h2>
+        <div class="content">
+            <div class="card">
+                <div class="icon">
+                    <i class="fas fa-edit"></i>
+                </div>
+                <div class="info">
+                    <h3 data-en="Build websites" data-ar="بناء المواقع">Build websites</h3>
+                    <p data-en="if you want build your website you are in best place" data-ar="إذا كنت تريد بناء موقعك فأنت في المكان الصحيح">if you want build your website you are in best place</p>
+                </div>
+            </div>
+    </section>
+
+    <section class="projects" id="projects">
+        <h2 class="title" data-en="Projects" data-ar="المشاريع">Projects</h2>
+        <div class="content">
+            <div class="project-card">
+                <div class="project-image">
+                    <img src="https://i.postimg.cc/SQdWG3Dk/Untitled.gif" alt="IT Core Egypt"/>
+                </div>
+                <div class="project-info">
+                    <p class="project-category" data-en="Corporate Website" data-ar="موقع شركة">Corporate Website</p>
+                    <div class="project-title">
+                        <span>IT Company</span>
+                        <a href="https://www.itcore-eg.com/" target="_blank" class="more-details">More &rarr;</a>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image">
+                    <img src="https://i.postimg.cc/2SkvLw4v/Untitled.gif" alt="Kitchen Restaurant"/>
+                </div>
+                <div class="project-info">
+                    <p class="project-category" data-en="Restaurant Website" data-ar="موقع مطعم">Restaurant Website</p>
+                    <div class="project-title">
+                        <span>Kitchen</span>
+                        <a href="https://adamakram7777.github.io/kitchen.com/" target="_blank" class="more-details">More &rarr;</a>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image">
+                    <img src="https://i.postimg.cc/nckprYVn/Untitled.gif" alt="Al Akram Nursery"/>
+                </div>
+                <div class="project-info">
+                    <p class="project-category" data-en="Nursery Website" data-ar="موقع روضة">Nursery Website</p>
+                    <div class="project-title">
+                        <span>Nursery</span>
+                        <a href="https://www.alakramnursery.com/" target="_blank" class="more-details">More &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cards contact" id="contact">
+        <h2 class="title" data-en="Let's work together" data-ar="لنعمل معاً">Let's work together</h2>
+        <div class="content">
+            <div class="card">
+                <div class="icon">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <div class="info">
+                    <h3 data-en="Phone" data-ar="الهاتف">Phone</h3>
+                    <p><a href="tel:+201501045046">+20 1501045046</a></p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="info">
+                    <h3 data-en="Email" data-ar="البريد الإلكتروني">Email</h3>
+                    <p><a href="mailto:adamakram515@gmail.com">adamakram515@gmail.com</a></p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="icon">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <div class="info">
+                    <h3 data-en="WhatsApp" data-ar="واتس آب">WhatsApp</h3>
+                    <p><a href="https://wa.me/201501045046" target="_blank" data-en="Chat Now" data-ar="دردشة الآن">Chat Now</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="footer">
+        <p class="footer-title" data-en="Copyrights @ " data-ar="جميع الحقوق محفوظة @ "><span>Adam Akram</span></p>
+        <div class="social-icons">
+            <a href="https://www.linkedin.com/in/adam-akram-238a65354/" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/adamakram7777" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="https://wa.me/201501045046" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </footer>
+
+    <button class="voice-assistant" id="voiceAssistant">
+        <i class="fas fa-headset"></i>
+    </button>
+
+    <div class="contact-popup" id="contactPopup">
+        <h3 data-en="Get in Touch" data-ar="تواصل معنا">Get in Touch</h3>
+        <div class="contact-links">
+            <a href="https://wa.me/201501045046" target="_blank" class="contact-item">
+                <i class="fab fa-whatsapp"></i>
+                <span data-en="WhatsApp" data-ar="واتس آب">WhatsApp</span>
+            </a>
+            <a href="https://www.linkedin.com/in/adam-akram-238a65354/" target="_blank" class="contact-item">
+                <i class="fab fa-linkedin"></i>
+                <span data-en="LinkedIn" data-ar="لينكد إن">LinkedIn</span>
+            </a>
+            <a href="tel:+201501045046" class="contact-item">
+                <i class="fas fa-phone"></i>
+                <span data-en="Call Us" data-ar="اتصل بنا">Call Us</span>
+            </a>
+            <a href="mailto:adamakram515@gmail.com" class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span data-en="Email" data-ar="البريد الإلكتروني">Email</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Typing Effect
+        const typingText = document.getElementById('typingText');
+        const textEN = 'Front-End Developer & create creative websites';
+        const textAR = 'مطور واجهات أمامية وإنشاء مواقع ويب إبداعية';
+        let currentLang = 'en';
+        let typingIndex = 0;
+
+        function startTyping(text, speed = 50) {
+            typingIndex = 0;
+            typingText.textContent = '';
+            function type() {
+                if (typingIndex < text.length) {
+                    typingText.textContent += text[typingIndex];
+                    typingIndex++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // Language Toggle
+        const langToggle = document.getElementById('langToggle');
+        const html = document.documentElement;
+        const mainSection = document.querySelector('.main');
+
+        langToggle.addEventListener('click', () => {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            html.lang = currentLang;
+            langToggle.textContent = currentLang === 'en' ? 'العربية' : 'English';
+            
+            // Update text direction
+            if (currentLang === 'ar') {
+                html.style.direction = 'rtl';
+                document.body.style.direction = 'rtl';
+                mainSection.classList.add('rtl');
+            } else {
+                html.style.direction = 'ltr';
+                document.body.style.direction = 'ltr';
+                mainSection.classList.remove('rtl');
+            }
+
+            // Update all translatable elements
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.textContent = currentLang === 'en' ? el.dataset.en : el.dataset.ar;
+            });
+
+            // Update typing text
+            const textToType = currentLang === 'en' ? textEN : textAR;
+            startTyping(textToType);
+        });
+
+        // Start typing on page load
+        startTyping(textEN);
+
+        // Voice Assistant
+        const voiceAssistant = document.getElementById('voiceAssistant');
+        const contactPopup = document.getElementById('contactPopup');
+        
+        voiceAssistant.addEventListener('click', function(e) {
+            e.stopPropagation();
+            if (contactPopup.style.display === 'block') {
+                contactPopup.style.display = 'none';
+            } else {
+                contactPopup.style.display = 'block';
+            }
+        });
+        
+        document.addEventListener('click', function(e) {
+            if (!voiceAssistant.contains(e.target) && !contactPopup.contains(e.target)) {
+                contactPopup.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
